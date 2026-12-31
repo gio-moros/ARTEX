@@ -4730,6 +4730,9 @@ func (t *ToolSet) PlannerTools() []actool.CoreTool {
 		// list_untested_assets: query untested assets in this task's scope on demand
 		// (by type + paginated), and decide on supplementary testing yourself.
 		t.listUntestedAssets(),
+		// generate_detections: convert findings into Sigma drafts + hardening
+		// guidance (defense_tool.go). Defensive output; read-only.
+		t.generateDetections(),
 	}
 }
 

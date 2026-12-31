@@ -6,11 +6,13 @@
 
 [English](README.md) · [Bahasa Indonesia](README.id.md) · [Deutsch](README.de.md) · [简体中文](README.zh-CN.md)
 
-**Autonomous penetration testing that keeps its receipts.**
+**Defensive security that keeps its receipts.**
 
 
-Self-hosted multi-agent offensive security. A planner explores, workers run real tools,
-and every finding stays bound to the assets and HTTP traffic that prove it.
+Self-hosted, multi-agent detection engineering and hardening. The same dual-graph evidence
+engine, configured for blue teams: every finding stays bound to the assets and traffic that
+prove it, and turns into Sigma detection drafts and hardening guidance. The active-attack
+toolset ships **disabled by default** — see [Defensive-only mode](#defensive-only-mode).
 
 [![Release](https://badgen.net/github/release/BaaRai/ARTEX?label=release&color=6b34db)](https://github.com/BaaRai/ARTEX/releases)
 [![Downloads](https://img.shields.io/github/downloads/BaaRai/ARTEX/total?color=6b34db)](https://github.com/BaaRai/ARTEX/releases)
@@ -28,22 +30,69 @@ and every finding stays bound to the assets and HTTP traffic that prove it.
 
 ---
 
-ARTEX is a self-hosted, LLM-driven penetration testing platform. It is not a chat wrapper around
-a scanner: a planner splits a goal into intents, workers execute them with real tools, and the
-results are written back into **two linked graphs**: one for what you know about the target, one
-for how the test is progressing. Every finding can carry the captured request and response that
-justify it, and every autonomous action passes through scope rules, approval gates and budgets.
+ARTEX is a self-hosted, LLM-driven security platform. This distribution is configured for
+**defensive work** — detection engineering and hardening. A planner splits a goal into intents,
+workers analyse evidence with real tools, and results are written back into **two linked graphs**:
+one for what you know about a system, one for how the assessment is progressing. Every finding can
+carry the captured request and response that justify it, and `generate_detections` turns those
+findings into Sigma detection drafts and CWE/ATT&CK-based hardening guidance.
 
-- **It explores, it doesn't chat.** Goal decomposition, intent dispatch, worker execution and
-  write-back form a closed loop that keeps advancing until the goal is proven.
+The active-attack tooling — exploit-verification probes, raw/race HTTP, the auth-bypass matrix,
+Active Directory and cloud attack-path computation, and network pivoting — is **disabled by
+default** by a fail-closed [defensive-only gate](#defensive-only-mode). Its code stays in the tree
+for reference and audit; it simply does not execute unless an operator deliberately turns the gate
+off for an authorized engagement.
+
+- **It analyses, it doesn't chat.** Goal decomposition, intent dispatch, worker execution and
+  write-back form a closed loop that keeps advancing until the question is answered with evidence.
 - **Two graphs, one audit trail.** The shared asset graph says *what exists*; the per-task
-  exploration graph says *what was tried, what it produced, and why*. Anchors link the two.
+  exploration graph says *what was examined, what it produced, and why*. Anchors link the two.
 - **Findings with evidence.** A recording MITM proxy and a browser extension capture real traffic;
   findings, evidence quotes and retests are tied to the exact request/response.
-- **Autonomy with brakes.** Human-in-the-loop approvals, argv-prefix rules, scope/deny gates,
-  token and turn budgets, a target noise governor, and prompt-injection framing on tool output.
+- **Detections, not just findings.** `generate_detections` resolves a finding's CWE and ATT&CK
+  ids against an embedded knowledge pack and emits experimental Sigma rules plus curated hardening
+  steps — the blue-team artifact you act on.
+- **Defensive by default, with brakes.** The defensive-only gate disables offensive tools;
+  human-in-the-loop approvals, argv-prefix rules, scope/deny gates, token and turn budgets, a noise
+  governor, and prompt-injection framing on tool output bound everything else.
 - **Self-hosted and model-agnostic.** One Go binary with the Next.js UI embedded, PostgreSQL,
   your own Anthropic/OpenAI-compatible endpoint, or a local Ollama.
+
+---
+
+## Defensive-only mode
+
+This distribution runs in **defensive-only mode by default**. A fail-closed gate at the single
+tool-dispatch choke point (`agent.AugmentTools` → `agent.DefensiveGate`) refuses the weaponized,
+active-attack tools before they do any work, so neither the planner nor a worker can reach them
+whatever the goal text says. What stays available is the defensive half: evidence ingestion and
+analysis (your own AD/cloud/OpenAPI exports, scan output, source and binary surface), the
+knowledge pack (ATT&CK/CWE/WSTG), findings and reporting, and `generate_detections`.
+
+**Disabled in defensive-only mode** (code remains for reference):
+
+| Capability | Tools |
+|---|---|
+| Exploit-verification probes | `verify_sqli`, `verify_timing`, `verify_graphql`, `verify_jwt_oidc`, `batch_probe`, `probe_body_contract`, `param_mine` |
+| Active HTTP attack | `RawHTTP` (incl. request smuggling / desync / WAF-differential), `RaceHTTP` |
+| Authorization bypass / session replay | `AuthMatrix`, `browser_sessions` |
+| Attack-path computation | `ad_attack_paths`, `cloud_attack_paths` |
+| Network pivoting | `register_pivot` |
+
+The gate also **fails closed on new tools**: anything whose name matches an offensive pattern
+(`exploit`, `payload`, `lateral`, `sqli`, `ssrf`, …) is refused unless it is on the defensive
+allow-list, so arming a future attack capability is a deliberate edit, not a silent default.
+
+```bash
+# Default: defensive-only ON. Nothing to set.
+# Authorized engagement that needs the full offensive toolset — turn the gate OFF knowingly:
+ARTEX_DEFENSIVE_ONLY=0 ./artex
+```
+
+Any value other than `0`/`false`/`off`/`no` keeps the gate on, so a typo fails safe. This is a
+capability switch, not a substitute for the scope, egress and authorization controls that bound a
+live engagement. See **[DEFENSE.md](DEFENSE.md)** for the detection-and-hardening workflow and the
+full classification.
 
 ---
 

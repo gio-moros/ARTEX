@@ -6,7 +6,7 @@
 
 ## Unterstützte Versionen
 
-ARTEX ist ein autonomes Penetrationstest-Tool. Sicherheitskorrekturen werden nur für die neueste offizielle Release-Linie bereitgestellt. Der Branch `main` gilt nicht als stabiles Release und kann sich jederzeit ändern.
+ARTEX ist eine selbstgehostete Sicherheitsplattform. Diese Distribution läuft standardmäßig im Nur-Defensiv-Modus (Detection-Engineering und Härtung); das aktive Angriffs-Toolset ist deaktiviert, sofern ein Betreiber nicht `ARTEX_DEFENSIVE_ONLY=0` für eine autorisierte Prüfung setzt (siehe [DEFENSE.md](DEFENSE.md)). Sicherheitskorrekturen werden nur für die neueste offizielle Release-Linie bereitgestellt. Der Branch `main` gilt nicht als stabiles Release und kann sich jederzeit ändern.
 
 Nur die neueste Release-Linie erhält Sicherheitskorrekturen. Ältere Releases erhalten keine Korrekturen; bitte aktualisiere auf das neueste Release.
 
@@ -32,7 +32,7 @@ Bitte gib Folgendes an:
 
 ## Geltungsbereich und autorisierte Tests
 
-ARTEX ist ein Offensive-Security-Tool. Teste nur:
+ARTEX wird standardmäßig im Nur-Defensiv-Modus ausgeliefert. Wenn das offensive Toolset aktiviert ist (`ARTEX_DEFENSIVE_ONLY=0`), ist es ein Offensive-Security-Tool und die folgenden Regeln gelten vollständig. Teste nur:
 - Deine eigene ARTEX-Bereitstellung in einem Labor oder in einer lokalen Umgebung;
 - Systeme, die dir gehören;
 - Ziele, für die eine ausdrückliche schriftliche Autorisierung vorliegt (Bug Bounty, Pentest-Vertrag usw.).

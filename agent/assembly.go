@@ -98,8 +98,13 @@ func AugmentTools(ctx context.Context, agentKey string, base []actool.CoreTool) 
 	if hasResolvedTool(out, "dnslog") {
 		def.DNSLogGuidance = dnslogGuidance
 	}
+	// guardPanic is the universal wrapper; DefensiveGate sits outside it so that,
+	// in defensive-only mode, an offensive tool refuses before the panic guard or
+	// the tool itself runs. Every agent (worker, planner, mainagent, chat) and the
+	// per-run wire tools fold into this one loop, so the gate cannot be bypassed by
+	// the planner or by the goal text.
 	for i, t := range out {
-		out[i] = guardPanic(t)
+		out[i] = DefensiveGate(guardPanic(t))
 	}
 	return out, def, cleanup
 }

@@ -6,10 +6,12 @@
 
 [English](README.md) · [Bahasa Indonesia](README.id.md) · [Deutsch](README.de.md) · [简体中文](README.zh-CN.md)
 
-**Uji penetrasi otonom yang menyimpan buktinya.**
+**Keamanan defensif yang menyimpan buktinya.**
 
-Keamanan ofensif multi-agent yang di-host sendiri. Planner mengeksplorasi, worker menjalankan tool sungguhan,
-dan setiap temuan tetap terikat pada aset dan lalu lintas HTTP yang membuktikannya.
+Platform rekayasa deteksi dan hardening multi-agent yang di-host sendiri. Mesin berbasis bukti yang
+sama, dikonfigurasi untuk blue team: setiap temuan tetap terikat pada aset dan lalu lintas yang
+membuktikannya, lalu diubah menjadi aturan deteksi Sigma dan panduan hardening. Toolset ofensif
+**dinonaktifkan secara default** — lihat [DEFENSE.md](DEFENSE.md).
 
 [![Release](https://badgen.net/github/release/BaaRai/ARTEX?label=release&color=6b34db)](https://github.com/BaaRai/ARTEX/releases)
 [![Downloads](https://img.shields.io/github/downloads/BaaRai/ARTEX/total?color=6b34db)](https://github.com/BaaRai/ARTEX/releases)
@@ -29,7 +31,10 @@ dan setiap temuan tetap terikat pada aset dan lalu lintas HTTP yang membuktikann
 
 > Terjemahan bahasa Indonesia dari [README.md](README.md). Versi bahasa Inggris adalah rujukan resmi jika ada perbedaan.
 
-ARTEX adalah platform uji penetrasi yang di-host sendiri dan digerakkan LLM. Ini bukan wrapper chat di atas
+ARTEX adalah platform keamanan yang di-host sendiri dan digerakkan LLM. Distribusi ini dikonfigurasi
+untuk **kerja defensif** — rekayasa deteksi dan hardening. Toolset serangan aktif **dinonaktifkan
+secara default** oleh mode defensif-saja yang fail-closed (lihat [DEFENSE.md](DEFENSE.md)); kodenya
+tetap ada sebagai referensi. Ini bukan wrapper chat di atas
 scanner: planner memecah tujuan menjadi intent, worker mengeksekusinya dengan tool sungguhan, dan
 hasilnya ditulis kembali ke **dua graf yang saling terhubung**: satu untuk apa yang kamu ketahui tentang target, satu
 untuk bagaimana pengujian berjalan. Setiap temuan dapat membawa request dan response yang tertangkap yang

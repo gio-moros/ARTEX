@@ -42,6 +42,9 @@ var noTargetTools = strSet(
 	// taxonomy lookup: the input is an id or a keyword, never a connection
 	"knowledge_lookup",
 	"cve_lookup",
+	// defensive output: the input is findings/evidence (a URL in it is evidence
+	// text, not a connection), and the tool only reads the knowledge pack
+	"generate_detections",
 	// reads a saved or recorded API description: target_url says what it is about, nothing is sent
 	"ingest_openapi_surface",
 	// cross-task orchestration, findings and retests (server)

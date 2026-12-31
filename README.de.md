@@ -6,11 +6,14 @@
 
 [English](README.md) · [Bahasa Indonesia](README.id.md) · [Deutsch](README.de.md) · [简体中文](README.zh-CN.md)
 
-**Autonome Penetrationstests, die ihre Belege behalten.**
+**Defensive Sicherheit, die ihre Belege behält.**
 
 
-Selbstgehostete offensive Sicherheit mit mehreren Agenten. Ein Planner erkundet, Worker führen echte Tools aus,
-und jeder Fund bleibt an die Assets und den HTTP-Datenverkehr gebunden, die ihn belegen.
+Selbstgehostete Detection-Engineering- und Härtungsplattform mit mehreren Agenten. Dieselbe
+beweisgestützte Engine, für Blue Teams konfiguriert: Jeder Fund bleibt an die Assets und den
+Datenverkehr gebunden, die ihn belegen, und wird zu Sigma-Erkennungsregeln und
+Härtungsempfehlungen. Das offensive Toolset ist **standardmäßig deaktiviert** — siehe
+[DEFENSE.md](DEFENSE.md).
 
 [![Release](https://badgen.net/github/release/BaaRai/ARTEX?label=release&color=6b34db)](https://github.com/BaaRai/ARTEX/releases)
 [![Downloads](https://img.shields.io/github/downloads/BaaRai/ARTEX/total?color=6b34db)](https://github.com/BaaRai/ARTEX/releases)
@@ -30,7 +33,10 @@ und jeder Fund bleibt an die Assets und den HTTP-Datenverkehr gebunden, die ihn 
 
 > Deutsche Übersetzung von [README.md](README.md). Bei Abweichungen ist die englische Fassung die offizielle Referenz.
 
-ARTEX ist eine selbstgehostete, LLM-gesteuerte Penetrationstest-Plattform. Es ist kein Chat-Wrapper um
+ARTEX ist eine selbstgehostete, LLM-gesteuerte Sicherheitsplattform. Diese Distribution ist für
+**defensive Arbeit** konfiguriert — Detection-Engineering und Härtung. Das aktive Angriffs-Toolset ist
+durch einen ausfallsicheren Nur-Defensiv-Modus **standardmäßig deaktiviert** (siehe
+[DEFENSE.md](DEFENSE.md)); sein Code bleibt zu Referenzzwecken erhalten. Es ist kein Chat-Wrapper um
 einen Scanner: Ein Planner zerlegt ein Ziel in Intents, Worker führen sie mit echten Tools aus, und die
 Ergebnisse werden in **zwei verknüpfte Graphen** zurückgeschrieben: einen für das, was du über das Ziel weißt, und einen
 dafür, wie der Test voranschreitet. Jeder Fund kann die aufgezeichnete Anfrage und Antwort mitführen, die ihn

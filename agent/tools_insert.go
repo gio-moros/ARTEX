@@ -943,6 +943,9 @@ func (t *ToolSet) WorkerTools() []actool.CoreTool {
 		t.ingestADSurface(), t.adAttackPaths(),
 		// py_exec: a Python interpreter that keeps its state between calls (py_exec.go).
 		t.pyExec(),
+		// generate_detections: turn findings into Sigma detection drafts + hardening
+		// guidance (defense_tool.go). Defensive output; read-only.
+		t.generateDetections(),
 		// The following tools are still [not given] to workers, reserved for
 		// planner/main (reading context, cross-work retrospection are planning duties; a
 		// worker only executes and writes back its single intent):
@@ -972,6 +975,9 @@ func (t *ToolSet) MainAgentTools() []actool.CoreTool {
 		// list_untested_assets: query untested assets in this task's scope on demand
 		// (by type + paginated), and decide on supplementary testing yourself.
 		t.listUntestedAssets(),
+		// generate_detections: convert findings into Sigma drafts + hardening
+		// guidance (defense_tool.go). Defensive output; read-only.
+		t.generateDetections(),
 	}
 }
 
