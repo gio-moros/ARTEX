@@ -170,6 +170,23 @@ func CanonicalCWE(value string) string {
 	return ""
 }
 
+// Entry returns the entry whose ID matches id exactly (case-insensitive) in the
+// named source. It is the by-id lookup the defensive detection/hardening module
+// uses to resolve a CWE or ATT&CK id to its name, description and canonical URL.
+func (p *Pack) Entry(source, id string) (Entry, bool) {
+	if p == nil {
+		return Entry{}, false
+	}
+	s, ok := p.sources[strings.ToLower(strings.TrimSpace(source))]
+	if !ok {
+		return Entry{}, false
+	}
+	if i, ok := s.byID[strings.ToUpper(strings.TrimSpace(id))]; ok {
+		return s.entries[i], true
+	}
+	return Entry{}, false
+}
+
 // Search returns up to limit matches for query in one source and the total
 // number of matches before the limit. An exact id wins and returns one entry.
 func (p *Pack) Search(source, query string, limit int) ([]Entry, int, error) {
